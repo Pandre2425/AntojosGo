@@ -1,30 +1,85 @@
 # AntojosGo
 
-## Android y alcance del proyecto
+Aplicación web y Android para encontrar qué comer en Quetzaltenango, Guatemala. Escribes lo que se te antoja ("algo picante cerca", "comida típica barata") y el asistente te muestra platillos, precios y cómo llegar al restaurante.
 
-**Etapa actual:** [registro, acceso y propietarios reales con Supabase Auth](docs/AUTH.md). El portal `/restaurant` usa cuentas reales y permite registrar el nombre del negocio. El demo comercial previo se conserva en código; su editor y menú aún no forman parte del nuevo recorrido conectado.
+**[Ver la web: antojosgo.com](https://www.antojosgo.com)** | [Guía de uso con capturas](https://www.antojosgo.com/guia)
 
-- [Ejecutar en Android Studio](docs/ANDROID.md)
-- [Plan de clientes y restaurantes](docs/PROJECT-PLAN.md)
+*English: AntojosGo is a web and Android app that recommends local restaurants in Quetzaltenango, Guatemala. Built with Next.js, React, TypeScript, Expo and Supabase (PostgreSQL). It is my graduation project.*
 
-Entrada de ambas experiencias: http://localhost:3000/welcome.
-El portal de restaurantes usa Supabase para registrar cuentas y guardar negocios. El catálogo del cliente sigue usando datos de ejemplo.
-El proyecto Android de esta etapa carga la web desde el servidor de desarrollo; todavía no es una app completa sin servidor.
+<p>
+  <img src="public/guia/inicio.webp" alt="Inicio de AntojosGo con el buscador y el mapa" width="230">
+  <img src="public/guia/filtros.webp" alt="Filtros de precio, preferencias y alérgenos" width="230">
+  <img src="public/guia/ubicacion.webp" alt="Mapa para marcar la ubicación de una sede" width="230">
+</p>
 
-## Ejecutar en Windows (PowerShell)
+## Qué hace
 
-Las dependencias actuales usan pnpm-lock.yaml. Para instalarlas: `pnpm.cmd install --frozen-lockfile`.
+**Para comensales**
+- Búsqueda en lenguaje natural con un asistente que usa Gemini.
+- Mapa de restaurantes, búsqueda por cercanía y filtros por precio, preferencias y alérgenos.
+- Menús con fotos, reseñas y favoritos.
+- Español e inglés.
 
-- Desarrollo: `npm.cmd run dev`
-- Comprobar tipos: `npm.cmd run typecheck`
-- Pruebas automatizadas: `npm.cmd test`
-- Compilar: `npm.cmd run build`
-- Servir la compilación: `npm.cmd start`
+**Para restaurantes**
+- Registro del negocio y de sus sedes, con ubicación en el mapa y horario.
+- Menú con precios, fotos, ingredientes y alérgenos.
+- Respuesta a las reseñas de sus platillos.
 
-Abrir http://localhost:3000. Los ejecutables `.cmd` evitan el bloqueo de scripts de PowerShell.
+**Para administración**
+- Panel con acceso restringido y moderación de reseñas.
 
-## Sin APIs
+## Tecnologías
 
-No se requieren credenciales para arrancar el catálogo de ejemplo. La búsqueda, las fichas y las recomendaciones usan datos de demostración en esta etapa. El asistente usa reglas locales. El registro y acceso de clientes y propietarios usan Supabase Auth. El administrador anterior sigue siendo una demostración y no concede permisos reales.
+| Parte | Con qué está hecha |
+|---|---|
+| Web | Next.js 15, React 19, TypeScript, Tailwind CSS, Leaflet |
+| Android | React Native, Expo y Expo Router |
+| API | 31 rutas REST en Next.js, con validación de datos en Zod |
+| Base de datos y cuentas | Supabase: PostgreSQL con políticas por usuario (RLS) y Auth |
+| IA | Gemini, desde el servidor |
+| Publicación | Vercel (web) y APK (Android) |
 
-Para conectar Supabase, copiar `.env.example` a `.env.local`, completar las variables y reiniciar. No subir credenciales al repositorio.
+## Cómo está organizado
+
+```
+app/          pantallas web y API (app/api)
+components/   interfaz de React
+modules/      acceso a datos por área: cuentas, restaurantes, catálogo, administración
+shared/       tipos y validaciones que comparten la web y el servidor
+lib/server/   código que solo corre en el servidor
+mobile/       app de Android con Expo
+supabase/     migraciones de la base de datos
+tests/        pruebas automáticas
+docs/         arquitectura, seguridad y guías
+```
+
+Más detalle en [arquitectura](docs/ARCHITECTURE.md) y [seguridad](docs/SEGURIDAD.md).
+
+## Ejecutarlo en tu computadora
+
+Necesitas Node.js, pnpm y un proyecto de Supabase.
+
+```bash
+pnpm install --frozen-lockfile
+cp .env.example .env.local   # completa la URL y la clave pública de Supabase
+npm run dev                  # http://localhost:3000
+```
+
+En PowerShell, si los scripts están bloqueados, usa `npm.cmd` y `pnpm.cmd`. Para la app de Android sigue la [guía de Expo](docs/EXPO-ANDROID.md).
+
+## Pruebas
+
+```bash
+npm test            # 67 pruebas automáticas
+npm run typecheck   # revisión de tipos
+```
+
+## Estado
+
+La web está publicada. La app de Android va por la versión 0.7.3 y se instala con un APK; todavía no está en Google Play.
+
+## Autor
+
+Pablo André Ruíz Enriquez, Ingeniería en Sistemas, Universidad Mariano Gálvez. Proyecto de graduación, 2026. Lo programé con apoyo de herramientas de IA (Claude Code y Google AI Studio).
+
+[LinkedIn](https://www.linkedin.com/in/pabloandreruiz) | [GitHub](https://github.com/Pandre2425)

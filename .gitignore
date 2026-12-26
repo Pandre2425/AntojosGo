@@ -35,3 +35,6 @@ next-env.d.ts
 # package managers / IDE
 .pnpm-store/
 .idea/
+
+# local documents and builds
+/Claude outputs/
